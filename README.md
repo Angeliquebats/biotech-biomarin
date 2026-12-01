@@ -14,5 +14,7 @@ n’est nécessaire.
   de page.
 - Parcourez huit espèces marines ou huit sujets de biotechnologie ; filtrez les
   fiches ou recherchez un sujet.
-- Ouvrez une fiche pour lire sa description et un fait étonnant, enregistrez vos
-  favoris, ou lancez le mini-quiz.
+- Ouvrez une fiche marine pour voir une photo de l’espèce, lire sa description,
+  découvrir un fait étonnant et répondre à un défi d’observation. Les photos
+  sont hébergées par Wikimedia Commons et leur source est indiquée dans la fiche.
+- Enregistrez vos favoris ou lancez le mini-quiz.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#062e39">
+  <meta name="theme-color" content="#eaf8f6">
   <meta name="description" content="Deux univers, une même curiosité : explorez les merveilles de la biologie marine et les possibilités de la biotechnologie.">
   <title>BIOM — Explorer le vivant, autrement</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,39 +12,39 @@
   <style>
     :root {
       font-family: "DM Sans", sans-serif;
-      color: #f3fbfa;
-      background: #062e39;
+      color: #173b43;
+      background: #eaf8f6;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
-      --bg: #062e39;
-      --bg-deep: #041f29;
-      --surface: #0c3d48;
-      --surface-soft: rgba(235, 250, 247, .055);
-      --surface-hover: rgba(235, 250, 247, .095);
-      --ink: #f3fbfa;
-      --muted: #9db9bb;
-      --accent: #73e5ce;
-      --accent-dark: #143f42;
-      --border: rgba(216, 248, 243, .105);
-      --glow: rgba(72, 214, 193, .19);
-      --shadow: rgba(1, 17, 24, .38);
+      --bg: #eaf8f6;
+      --bg-deep: #d7efeb;
+      --surface: #f8fdfc;
+      --surface-soft: rgba(255, 255, 255, .62);
+      --surface-hover: rgba(255, 255, 255, .92);
+      --ink: #173b43;
+      --muted: #527077;
+      --accent: #087f72;
+      --accent-dark: #d0eee7;
+      --border: rgba(23, 73, 80, .15);
+      --glow: rgba(72, 214, 193, .28);
+      --shadow: rgba(25, 68, 72, .2);
     }
 
     * { box-sizing: border-box; }
     body { margin: 0; min-width: 320px; background: var(--bg); color: var(--ink); transition: background .45s, color .45s; }
     body[data-world="forest"] {
-      --bg: #132d25;
-      --bg-deep: #0c201a;
-      --surface: #203d31;
-      --surface-soft: rgba(242, 255, 238, .055);
-      --surface-hover: rgba(242, 255, 238, .1);
-      --ink: #f4f8ef;
-      --muted: #b0c1ad;
-      --accent: #b6e589;
-      --accent-dark: #33462e;
-      --border: rgba(239, 251, 231, .11);
-      --glow: rgba(168, 214, 110, .18);
-      --shadow: rgba(5, 16, 10, .45);
+      --bg: #f0f7e9;
+      --bg-deep: #dfedcf;
+      --surface: #fbfdf8;
+      --surface-soft: rgba(255, 255, 255, .66);
+      --surface-hover: rgba(255, 255, 255, .94);
+      --ink: #294435;
+      --muted: #5d7462;
+      --accent: #477b31;
+      --accent-dark: #deedce;
+      --border: rgba(47, 81, 52, .16);
+      --glow: rgba(168, 214, 110, .3);
+      --shadow: rgba(47, 70, 44, .2);
     }
 
     button, input { font: inherit; }
@@ -75,7 +75,7 @@
     .universe-nav { gap: 9px; }
     .universe-button { display: inline-flex; align-items: center; gap: 9px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 9px; color: var(--muted); background: transparent; font-size: 12px; cursor: pointer; transition: color .25s, background .25s, border-color .25s, transform .2s; }
     .universe-button:hover { transform: translateY(-2px); color: var(--ink); }
-    .universe-button.active { color: var(--bg-deep); border-color: var(--accent); background: var(--accent); font-weight: 700; }
+    .universe-button.active { color: #fff; border-color: var(--accent); background: var(--accent); font-weight: 700; }
 
     .hero-art { min-height: 360px; position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background-color: var(--bg-deep); background-position: center; background-size: cover; isolation: isolate; transition: background-image .35s; }
     .hero-art::before { position: absolute; z-index: -1; inset: 0; content: ""; background: linear-gradient(90deg, rgba(2, 26, 34, .61), rgba(3, 35, 40, .12)), linear-gradient(0deg, rgba(3, 24, 31, .68), transparent 55%); }
@@ -117,11 +117,15 @@
     .card { position: relative; overflow: hidden; min-height: 285px; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 13px; background: var(--surface-soft); cursor: pointer; transition: transform .24s, border-color .24s, background .24s; }
     .card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: var(--surface-hover); }
     .card-image { position: relative; min-height: 143px; display: grid; place-items: center; overflow: hidden; background: var(--art-bg); }
+    .card-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+    .card:hover .card-photo { transform: scale(1.05); }
     .card-image::before, .card-image::after { position: absolute; inset: 0; content: ""; }
     .card-image::before { background: radial-gradient(ellipse at 50% 56%, color-mix(in srgb, var(--card-tint) 35%, transparent), transparent 54%), linear-gradient(145deg, transparent, rgba(0,0,0,.2)); }
     .card-image::after { opacity: .7; background-image: radial-gradient(rgba(255,255,255,.15) .8px, transparent .8px); background-size: 17px 17px; mask-image: linear-gradient(transparent, black); }
-    .card-art { position: relative; z-index: 1; display: grid; place-items: center; width: 90px; height: 90px; border: 1px solid rgba(255,255,255,.24); border-radius: 50%; background: rgba(255,255,255,.075); box-shadow: 0 0 60px var(--card-tint), inset 0 0 30px rgba(255,255,255,.07); font-size: 44px; backdrop-filter: blur(5px); transition: transform .3s; }
+    .card-art { position: absolute; z-index: 1; right: 12px; bottom: 12px; display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid rgba(255,255,255,.65); border-radius: 50%; background: rgba(255,255,255,.82); box-shadow: 0 2px 12px rgba(13, 47, 54, .16); font-size: 24px; backdrop-filter: blur(5px); transition: transform .3s; }
     .card:hover .card-art { transform: scale(1.09) rotate(-5deg); }
+    .card-doodle { position: absolute; z-index: 1; right: 67px; bottom: 16px; width: 47px; height: 38px; overflow: visible; color: rgba(255,255,255,.94); filter: drop-shadow(0 1px 3px rgba(8, 39, 48, .6)); }
+    .card-doodle path, .card-doodle circle { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
     .card-badge { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 5px 8px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; color: #fff; background: rgba(0,0,0,.21); font-size: 8px; backdrop-filter: blur(6px); }
     .save-button { position: absolute; top: 10px; right: 10px; z-index: 2; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; color: white; background: rgba(0,0,0,.2); font-size: 15px; cursor: pointer; transition: color .2s, background .2s; }
     .save-button:hover, .save-button.saved { color: #ff9aab; background: rgba(0,0,0,.37); }
@@ -143,16 +147,17 @@
     .discovery .eyebrow { margin-bottom: 10px; }
     .discovery h2 { margin-bottom: 8px; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -.04em; }
     .discovery p:last-child { max-width: 470px; margin-bottom: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
-    .quiz-button { z-index: 1; white-space: nowrap; padding: 12px 16px; border: 0; border-radius: 8px; color: var(--bg-deep); background: var(--accent); font-size: 10px; font-weight: 700; cursor: pointer; transition: transform .2s, filter .2s; }
+    .quiz-button { z-index: 1; white-space: nowrap; padding: 12px 16px; border: 0; border-radius: 8px; color: #fff; background: var(--accent); font-size: 10px; font-weight: 700; cursor: pointer; transition: transform .2s, filter .2s; }
     .quiz-button:hover { transform: translateY(-2px); filter: brightness(1.06); }
     footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 22px 0 29px; border-top: 1px solid var(--border); color: var(--muted); font-size: 9px; }
     footer span:last-child { letter-spacing: .05em; }
 
-    dialog { width: min(530px, calc(100vw - 32px)); max-height: min(760px, calc(100dvh - 32px)); padding: 0; overflow: auto; border: 1px solid var(--border); border-radius: 16px; color: var(--ink); background: var(--bg-deep); box-shadow: 0 24px 100px var(--shadow); }
+    dialog { width: min(530px, calc(100vw - 32px)); max-height: min(760px, calc(100dvh - 32px)); padding: 0; overflow: auto; border: 1px solid var(--border); border-radius: 16px; color: var(--ink); background: var(--surface); box-shadow: 0 24px 100px var(--shadow); }
     dialog::backdrop { background: rgba(1, 12, 16, .7); backdrop-filter: blur(7px); }
     .modal-art { position: relative; min-height: 200px; display: grid; place-items: center; overflow: hidden; background: var(--modal-gradient); }
-    .modal-art::after { position: absolute; inset: 0; content: ""; background: linear-gradient(0deg, var(--bg-deep), transparent 75%); }
-    .modal-emoji { font-size: 69px; filter: drop-shadow(0 10px 22px rgba(0,0,0,.25)); animation: float 4s ease-in-out infinite; }
+    .modal-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .modal-art::after { position: absolute; inset: 0; content: ""; background: linear-gradient(0deg, var(--surface), transparent 70%); }
+    .modal-emoji { position: absolute; z-index: 1; right: 22px; bottom: 18px; display: grid; width: 54px; height: 54px; place-items: center; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; background: rgba(255,255,255,.85); box-shadow: 0 4px 18px rgba(13, 47, 54, .18); font-size: 31px; animation: float 4s ease-in-out infinite; }
     .modal-close { position: absolute; z-index: 2; top: 14px; right: 14px; width: 33px; height: 33px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; color: white; background: rgba(0,0,0,.22); font-size: 18px; cursor: pointer; }
     .modal-content { position: relative; padding: 3px 27px 27px; }
     .modal-content .eyebrow { margin-bottom: 10px; }
@@ -162,11 +167,15 @@
     .fact-box { margin-top: 19px; padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); }
     .fact-box strong { display: block; margin-bottom: 7px; color: var(--accent); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
     .fact-box p { margin: 0; color: var(--ink); font-size: 11px; line-height: 1.7; }
+    .photo-credit { display: inline-block; margin: -5px 0 15px; color: var(--muted); font-size: 9px; text-decoration: underline; text-underline-offset: 3px; }
+    .observe-box { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); }
+    .observe-box summary { padding: 13px 15px; color: var(--accent); font-size: 10px; font-weight: 700; cursor: pointer; }
+    .observe-box p { margin: 0; padding: 0 15px 14px; color: var(--muted); font-size: 11px; line-height: 1.7; }
     .quiz-choices { display: grid; gap: 9px; margin-top: 20px; }
     .quiz-choice { padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; color: var(--ink); background: var(--surface-soft); font-size: 11px; text-align: left; cursor: pointer; }
     .quiz-choice:hover { border-color: var(--accent); }
     .quiz-choice.correct { border-color: var(--accent); background: var(--surface); }
-    .quiz-choice.incorrect { border-color: #e88989; }
+    .quiz-choice.incorrect { border-color: #bd5555; }
     .quiz-feedback { min-height: 18px; margin: 13px 0 0; color: var(--accent); font-size: 11px; }
     .toast { position: fixed; z-index: 5; right: 22px; bottom: 22px; padding: 12px 16px; transform: translateY(15px); border: 1px solid var(--border); border-radius: 9px; opacity: 0; color: var(--ink); background: var(--surface); font-size: 11px; pointer-events: none; transition: opacity .2s, transform .2s; }
     .toast.visible { transform: translateY(0); opacity: 1; }
@@ -299,6 +308,7 @@
 
   <dialog id="detail-dialog" aria-labelledby="modal-title">
     <div class="modal-art" id="modal-art">
+      <img class="modal-photo" id="modal-photo" alt="">
       <button class="modal-close" type="button" aria-label="Fermer">×</button>
       <span class="modal-emoji" id="modal-emoji" aria-hidden="true"></span>
     </div>
@@ -373,6 +383,65 @@
       ]
     };
 
+    const oceanDetails = {
+      "Glaucus atlanticus": {
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Glaucus_atlanticus_1_cropped.jpg/330px-Glaucus_atlanticus_1_cropped.jpg",
+        imageAlt: "Dragon bleu flottant à la surface de l’eau",
+        imageSource: "https://commons.wikimedia.org/wiki/File:Glaucus_atlanticus_1_cropped.jpg",
+        description: "Le dragon bleu est un nudibranche pélagique de quelques centimètres qui dérive à la surface, ventre tourné vers le haut. Son dos bleu se confond avec l’eau vue du dessus, tandis que son ventre argenté se fond dans la lumière du ciel vue d’en dessous. Il se nourrit notamment de siphonophores comme la physalie.",
+        observe: "Repère les deux faces de couleur différente : comment pourraient-elles le dissimuler à un prédateur qui nage au-dessus ou au-dessous ?"
+      },
+      "Synchiropus splendidus": {
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Synchiropus_splendidus_2_Luc_Viatour.jpg/330px-Synchiropus_splendidus_2_Luc_Viatour.jpg",
+        imageAlt: "Poisson mandarin aux motifs bleus et orange",
+        imageSource: "https://commons.wikimedia.org/wiki/File:Synchiropus_splendidus_2_Luc_Viatour.jpg",
+        description: "Le poisson mandarin vit dans les lagons et les récifs peu profonds du Pacifique ouest. Il avance près du fond et picore de minuscules crustacés et vers parmi les coraux. Ses motifs colorés sont caractéristiques de l’espèce, et son mucus cutané contribue à sa protection.",
+        observe: "Choisis deux couleurs que tu distingues sur sa robe. À ton avis, ces motifs le rendent-ils plus facile à repérer ou se confondent-ils avec le récif ?"
+      },
+      "Turritopsis dohrnii": {
+        image: "https://upload.wikimedia.org/wikipedia/commons/7/74/Turritopsis_dohrnii.jpg",
+        imageAlt: "Petite méduse Turritopsis dohrnii",
+        imageSource: "https://commons.wikimedia.org/wiki/File:Turritopsis_dohrnii.jpg",
+        description: "Cette méduse minuscule suit d’abord le cycle de vie habituel des méduses : un polype fixé donne naissance à une forme nageuse adulte. Lorsque les conditions deviennent difficiles, elle peut réorganiser certaines cellules et revenir à un stade de polype. Ce retour en arrière biologique exceptionnel est appelé transdifférenciation.",
+        observe: "Imagine son cycle de vie comme une boucle plutôt qu’une ligne droite. Quelles étapes faudrait-il dessiner pour montrer ce retour du stade adulte au polype ?"
+      },
+      "Mobula birostris": {
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Manta_birostris-Thailand4.jpg/330px-Manta_birostris-Thailand4.jpg",
+        imageAlt: "Raie manta nageant dans les eaux tropicales",
+        imageSource: "https://commons.wikimedia.org/wiki/File:Manta_birostris-Thailand4.jpg",
+        description: "La raie manta géante est un poisson cartilagineux dont l’envergure peut dépasser plusieurs mètres. Elle nage en battant lentement ses nageoires pectorales, qui ressemblent à des ailes, et utilise ses lobes céphaliques pour guider le plancton vers sa bouche. Elle fréquente les eaux tropicales et subtropicales, parfois près de stations de nettoyage sur les récifs.",
+        observe: "Regarde la forme de ses nageoires et de sa bouche. Quel détail laisse deviner qu’elle filtre sa nourriture plutôt que de chasser de gros animaux ?"
+      },
+      "Hippocampus bargibanti": {
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Hippocampus_bargibanti3.JPG/330px-Hippocampus_bargibanti3.JPG",
+        imageAlt: "Hippocampe pygmée camouflé parmi les branches d’une gorgone",
+        imageSource: "https://commons.wikimedia.org/wiki/File:Hippocampus_bargibanti3.JPG",
+        description: "Hippocampus bargibanti mesure environ deux centimètres et vit accroché à des gorgones, de grands coraux souples. Ses tubercules et sa couleur reprennent les reliefs et les teintes de son hôte : il devient ainsi difficile à repérer, même pour les plongeurs attentifs. Il dépend étroitement de ces coraux pour s’abriter et se nourrir de minuscules proies.",
+        observe: "Essaie de repérer l’hippocampe avant de lire sa légende. Quelles bosses ou couleurs reprennent celles de la gorgone autour de lui ?"
+      },
+      "Thaumoctopus mimicus": {
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Mimic_Octopus_2.jpg/330px-Mimic_Octopus_2.jpg",
+        imageAlt: "Pieuvre mimétique posée sur le fond sableux",
+        imageSource: "https://commons.wikimedia.org/wiki/File:Mimic_Octopus_2.jpg",
+        description: "Cette pieuvre vit sur des fonds sableux et vaseux de l’Indo-Pacifique. Grâce à ses chromatophores, elle change rapidement de couleur et combine mouvements et posture pour ressembler à d’autres animaux marins. Elle peut aussi se glisser dans de petites cachettes pour échapper aux prédateurs.",
+        observe: "Observe les bras et la silhouette. Si tu devais choisir un animal qu’elle cherche à imiter, quel indice visuel t’aiderait à le reconnaître ?"
+      },
+      "Eretmochelys imbricata": {
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Eretmochelys-imbricata-K%C3%A9lonia-2.JPG/330px-Eretmochelys-imbricata-K%C3%A9lonia-2.JPG",
+        imageAlt: "Tortue imbriquée nageant près d’un récif",
+        imageSource: "https://commons.wikimedia.org/wiki/File:Eretmochelys-imbricata-K%C3%A9lonia-2.JPG",
+        description: "La tortue imbriquée fréquente les récifs tropicaux et les eaux côtières. Son bec étroit et crochu lui permet de chercher éponges et autres invertébrés dans les fissures du corail. En se nourrissant, elle participe à l’équilibre de l’écosystème récifal, mais elle dépend d’habitats en bonne santé.",
+        observe: "Regarde son bec et la forme des écailles de sa carapace. Comment ces caractéristiques peuvent-elles l’aider à chercher de la nourriture dans le récif ?"
+      },
+      "Amphiprion ocellaris": {
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Clown_fish_in_the_Andaman_Coral_Reef.jpg/330px-Clown_fish_in_the_Andaman_Coral_Reef.jpg",
+        imageAlt: "Poisson-clown orange nageant parmi les tentacules d’une anémone",
+        imageSource: "https://commons.wikimedia.org/wiki/File:Clown_fish_in_the_Andaman_Coral_Reef.jpg",
+        description: "Le poisson-clown trouve refuge parmi les tentacules urticants de certaines anémones. Une couche de mucus protectrice l’aide à tolérer ce voisinage ; en retour, il peut défendre l’anémone et lui apporter des nutriments. Ce partenariat, appelé symbiose, offre un abri précieux dans le récif.",
+        observe: "Repère l’anémone et le poisson dans l’image. Quels bénéfices chacun semble-t-il tirer de cette cohabitation ?"
+      }
+    };
+
     const body = document.body;
     const grid = document.getElementById("card-grid");
     const filterList = document.getElementById("filters");
@@ -404,17 +473,29 @@
       const query = searchInput.value.trim().toLocaleLowerCase("fr");
       const matchingEntries = entries[activeWorld].filter((entry) => {
         const matchesFilter = activeFilter === "Tout" || entry.category === activeFilter;
-        const matchesSearch = `${entry.title} ${entry.latin} ${entry.short} ${entry.category} ${entry.fact}`.toLocaleLowerCase("fr").includes(query);
+        const details = activeWorld === "ocean" ? oceanDetails[entry.latin] : null;
+        const matchesSearch = `${entry.title} ${entry.latin} ${entry.short} ${entry.category} ${entry.fact} ${details?.description ?? ""}`.toLocaleLowerCase("fr").includes(query);
         return matchesFilter && matchesSearch;
       });
       grid.replaceChildren();
       matchingEntries.forEach((entry) => {
+        const details = activeWorld === "ocean" ? oceanDetails[entry.latin] : null;
         const card = document.createElement("article");
         card.className = "card";
         const image = document.createElement("div");
         image.className = "card-image";
         image.style.setProperty("--card-tint", entry.tint);
         image.style.setProperty("--art-bg", entry.background);
+        if (details) {
+          const photo = document.createElement("img");
+          photo.className = "card-photo";
+          photo.src = details.image;
+          photo.alt = details.imageAlt;
+          photo.loading = "lazy";
+          photo.decoding = "async";
+          photo.addEventListener("error", () => { photo.hidden = true; }, { once: true });
+          image.append(photo);
+        }
         const badge = document.createElement("span");
         badge.className = "card-badge";
         badge.textContent = entry.label;
@@ -427,7 +508,27 @@
         const art = document.createElement("span");
         art.className = "card-art";
         art.textContent = entry.emoji;
-        image.append(badge, save, art);
+        const doodle = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        doodle.classList.add("card-doodle");
+        doodle.setAttribute("viewBox", "0 0 70 40");
+        doodle.setAttribute("aria-hidden", "true");
+        const doodlePaths = activeWorld === "ocean"
+          ? [
+              ["path", { d: "M5 20c9-11 24-11 34 0-10 11-25 11-34 0Zm34 0 13-9v18l-13-9Z" }],
+              ["circle", { cx: "27", cy: "17", r: "1" }],
+              ["circle", { cx: "61", cy: "8", r: "2" }],
+              ["circle", { cx: "66", cy: "17", r: "1.5" }]
+            ]
+          : [
+              ["path", { d: "M16 4c25 7 13 25 38 32M54 4C29 11 41 29 16 36" }],
+              ["path", { d: "m24 8 22 0m-16 8 12 0m-12 8 12 0m-18 8 22 0" }]
+            ];
+        doodlePaths.forEach(([tagName, attributes]) => {
+          const shape = document.createElementNS("http://www.w3.org/2000/svg", tagName);
+          Object.entries(attributes).forEach(([name, value]) => shape.setAttribute(name, value));
+          doodle.append(shape);
+        });
+        image.append(badge, save, doodle, art);
         const content = document.createElement("div");
         content.className = "card-body";
         const titleRow = document.createElement("div");
@@ -513,6 +614,13 @@
       const content = document.getElementById("modal-content");
       content.replaceChildren();
       document.getElementById("modal-art").style.setProperty("--modal-gradient", `radial-gradient(ellipse at 50% 75%, ${entry.tint}66, transparent 54%), ${entry.background}`);
+      const details = activeWorld === "ocean" ? oceanDetails[entry.latin] : null;
+      const modalPhoto = document.getElementById("modal-photo");
+      modalPhoto.hidden = !details;
+      modalPhoto.alt = details?.imageAlt ?? "";
+      modalPhoto.onerror = () => { modalPhoto.hidden = true; };
+      if (details) modalPhoto.src = details.image.replace("/330px-", "/960px-");
+      else modalPhoto.removeAttribute("src");
       document.getElementById("modal-emoji").textContent = entry.emoji;
       const eyebrow = document.createElement("p");
       eyebrow.className = "eyebrow";
@@ -524,7 +632,15 @@
       latin.className = "latin";
       latin.textContent = entry.latin;
       const description = document.createElement("p");
-      description.textContent = entry.description;
+      description.textContent = details?.description ?? entry.description;
+      const photoCredit = details ? document.createElement("a") : null;
+      if (photoCredit) {
+        photoCredit.className = "photo-credit";
+        photoCredit.href = details.imageSource;
+        photoCredit.target = "_blank";
+        photoCredit.rel = "noopener noreferrer";
+        photoCredit.textContent = "Photo : Wikimedia Commons";
+      }
       const location = document.createElement("p");
       location.textContent = `Où la trouver : ${entry.location}.`;
       const fact = document.createElement("div");
@@ -534,7 +650,19 @@
       const factText = document.createElement("p");
       factText.textContent = entry.fact;
       fact.append(factTitle, factText);
-      content.append(eyebrow, heading, latin, description, location, fact);
+      content.append(eyebrow, heading, latin, description);
+      if (photoCredit) content.append(photoCredit);
+      content.append(location, fact);
+      if (details?.observe) {
+        const observe = document.createElement("details");
+        observe.className = "observe-box";
+        const prompt = document.createElement("summary");
+        prompt.textContent = "À toi d’observer";
+        const challenge = document.createElement("p");
+        challenge.textContent = details.observe;
+        observe.append(prompt, challenge);
+        content.append(observe);
+      }
       dialog.showModal();
     }
 
